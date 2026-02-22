@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#F8FAFC] font-sans antialiased text-slate-900">
+    
+    <header class="w-[95%] max-w-6xl mx-auto pt-10 pb-6">
+        <h1 class="text-3xl font-bold text-[#0F172A] mb-8">Job Application Tracker</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                <p class="text-slate-500 text-sm font-medium">Total</p>
+                <p id="total" class="text-4xl font-bold text-slate-900 mt-2">0</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                <p class="text-slate-500 text-sm font-medium">Interview</p>
+                <p id="thrivingCount" class="text-4xl font-bold text-emerald-500 mt-2">0</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100">
+                <p class="text-slate-500 text-sm font-medium">Rejected</p>
+                <p id="strugglingCount" class="text-4xl font-bold text-rose-500 mt-2">0</p>
+            </div>
+        </div>
+    </header>
+
+    <hr class="border-slate-200">
+
+    <main class="w-[95%] max-w-6xl mx-auto mt-8" id="main">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-slate-800">Available Jobs</h2>
+            <p class="text-slate-400 text-sm"><span id="job-count-badge">0</span> jobs</p>
+        </div>
+
+        <div class="flex gap-2 mb-8 overflow-x-auto pb-2 scrollbar-hide">
+            <button onclick="filterCards('all', 'all-filter-btn')" class="filter-btn bg-[#3B82F6] text-white px-5 py-1.5 rounded-md text-sm font-medium" id="all-filter-btn">All</button>
+            <button onclick="filterCards('thriving', 'thriving-filter-btn')" class="filter-btn bg-white border border-slate-200 text-slate-500 px-5 py-1.5 rounded-md text-sm font-medium hover:bg-slate-50" id="thriving-filter-btn">Interview</button>
+            <button onclick="filterCards('struggling', 'struggling-filter-btn')" class="filter-btn bg-white border border-slate-200 text-slate-500 px-5 py-1.5 rounded-md text-sm font-medium hover:bg-slate-50" id="struggling-filter-btn">Rejected</button>
+        </div>
+
+        <section id="allCards" class="space-y-6 pb-20">
+            
+            <div class="card bg-white p-8 rounded-xl shadow-sm border border-slate-100 relative group" data-status="none">
+                <button class="btn-delete absolute top-6 right-6 text-slate-300 hover:text-rose-500 transition-colors p-2 border border-slate-100 rounded-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="jobName text-xl font-bold text-[#1E293B]">Mobile First Corp</h3>
+                        <p class="text-slate-500 text-sm mt-1">React Native Developer</p>
+                    </div>
+
+                    <p class="details text-slate-400 text-xs">Remote • Full-time • $130,000 - $175,000</p>
+
+                    <span class="status-badge inline-block bg-[#EFF6FF] text-[#3B82F6] text-[10px] font-bold px-3 py-1.5 rounded shadow-sm tracking-wide uppercase">NOT APPLIED</span>
+
+                    <p class="notes text-slate-600 text-sm leading-relaxed max-w-3xl">Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.</p>
+
+                    <div class="flex gap-3 pt-2">
+                        <button class="thriving-btn border border-emerald-500 text-emerald-600 hover:bg-emerald-50 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition-colors">INTERVIEW</button>
+                        <button class="struggling-btn border border-rose-400 text-rose-500 hover:bg-rose-50 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition-colors">REJECTED</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-white p-8 rounded-xl shadow-sm border border-slate-100 relative group" data-status="none">
+                <button class="btn-delete absolute top-6 right-6 text-slate-300 hover:text-rose-500 transition-colors p-2 border border-slate-100 rounded-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="jobName text-xl font-bold text-[#1E293B]">WebFlow Agency</h3>
+                        <p class="text-slate-500 text-sm mt-1">Web Designer & Developer</p>
+                    </div>
+                    <p class="details text-slate-400 text-xs">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+                    <span class="status-badge inline-block bg-[#EFF6FF] text-[#3B82F6] text-[10px] font-bold px-3 py-1.5 rounded shadow-sm tracking-wide uppercase">NOT APPLIED</span>
+                    <p class="notes text-slate-600 text-sm leading-relaxed max-w-3xl">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                    <div class="flex gap-3 pt-2">
+                        <button class="thriving-btn border border-emerald-500 text-emerald-600 hover:bg-emerald-50 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition-colors">INTERVIEW</button>
+                        <button class="struggling-btn border border-rose-400 text-rose-500 hover:bg-rose-50 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition-colors">REJECTED</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
