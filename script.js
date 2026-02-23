@@ -12,13 +12,13 @@ function updateCounts() {
     document.getElementById('strugglingCount').innerText = struggling;
     document.getElementById('job-count-badge').innerText = total;
 
-    // যদি কোনো কার্ড না থাকে (পুরো লিস্ট ফাঁকা হয়)
+
     checkEmptyState('all');
 }
 
-// "No jobs available" স্টেট চেক করার ফাংশন
+// No jobs available
 function checkEmptyState(currentStatus) {
-    // আগে যদি কোনো এম্পটি মেসেজ থাকে তা সরিয়ে ফেলা
+    
     const existingMsg = document.getElementById('empty-msg');
     if (existingMsg) existingMsg.remove();
 
@@ -31,7 +31,7 @@ function checkEmptyState(currentStatus) {
         }
     });
 
-    // যদি কোনো দৃশ্যমান কার্ড না থাকে, তবে মেসেজ দেখানো
+
     if (visibleCards === 0) {
         const emptyHtml = `
             <div id="empty-msg" class="bg-white border border-dashed border-slate-200 rounded-xl p-20 text-center space-y-4">
@@ -50,7 +50,7 @@ function checkEmptyState(currentStatus) {
 }
 
 function filterCards(status, btnId) {
-    // বাটন স্টাইল রিসেট
+    
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(btn => {
         btn.className = "filter-btn bg-white border border-slate-200 text-slate-500 px-5 py-1.5 rounded-md text-sm font-medium hover:bg-slate-50";
@@ -59,7 +59,7 @@ function filterCards(status, btnId) {
     const selected = document.getElementById(btnId);
     selected.className = "filter-btn bg-[#3B82F6] text-white px-5 py-1.5 rounded-md text-sm font-medium";
 
-    // কার্ড ফিল্টার করা
+    
     const cards = document.querySelectorAll('.card');
     cards.forEach(card => {
         if (status === 'all') {
@@ -69,7 +69,7 @@ function filterCards(status, btnId) {
         }
     });
 
-    // ফিল্টার করার পর এম্পটি স্টেট চেক করা
+    
     checkEmptyState(status);
 }
 
@@ -99,7 +99,7 @@ mainContainer.addEventListener('click', function(event) {
     if (target.classList.contains('btn-delete')) {
         card.remove();
         updateCounts();
-        // ডিলিট করার পর বর্তমান অ্যাক্টিভ ফিল্টার অনুযায়ী স্টেট চেক
+       
         const activeBtnId = document.querySelector('.filter-btn.bg-\\[\\#3B82F6\\]').id;
         const currentStatus = activeBtnId.includes('all') ? 'all' : (activeBtnId.includes('thriving') ? 'thriving' : 'struggling');
         checkEmptyState(currentStatus);
